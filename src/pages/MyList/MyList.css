@@ -1,0 +1,142 @@
+.mylist {
+  min-height: 100vh;
+  background: var(--netflix-dark);
+  padding-top: 68px;
+}
+
+/* Header */
+.mylist__header {
+  padding: 48px 4% 32px;
+  background: linear-gradient(
+    to bottom,
+    rgba(229, 9, 20, 0.08) 0%,
+    transparent 100%
+  );
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.mylist__header-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mylist__header-icon {
+  font-size: 2.5rem;
+  color: var(--netflix-red);
+  opacity: 0.9;
+}
+
+.mylist__title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.mylist__subtitle {
+  font-size: 0.9rem;
+  color: var(--netflix-gray);
+}
+
+/* Body */
+.mylist__body {
+  padding: 32px 4% 60px;
+}
+
+/* Grid */
+.mylist__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-width, 200px), 1fr));
+  gap: 12px;
+  padding: 8px 0;
+}
+
+/* Empty state */
+.mylist__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px;
+  gap: 16px;
+}
+
+.mylist__empty-illustration {
+  margin-bottom: 8px;
+}
+
+.mylist__empty-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(229, 9, 20, 0.1);
+  border: 2px solid rgba(229, 9, 20, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: var(--netflix-red);
+  opacity: 0.7;
+}
+
+.mylist__empty h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: white;
+}
+
+.mylist__empty p {
+  font-size: 0.95rem;
+  color: var(--netflix-gray);
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.mylist__empty p strong {
+  color: white;
+  font-weight: 700;
+}
+
+.mylist__browse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px 28px;
+  background: var(--netflix-red);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.mylist__browse-btn:hover {
+  background: var(--netflix-red-hover);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mylist__header {
+    padding: 36px 4% 24px;
+  }
+
+  .mylist__title {
+    font-size: 1.6rem;
+  }
+
+  .mylist__header-icon {
+    font-size: 1.8rem;
+  }
+
+  .mylist__grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+  }
+}

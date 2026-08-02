@@ -1,0 +1,85 @@
+.browse {
+  min-height: 100vh;
+  background: var(--netflix-dark);
+  padding-top: 68px;
+}
+
+.browse__header {
+  padding: 40px 4% 28px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 100%);
+}
+
+.browse__title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+/* Genre filter pills */
+.browse__filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.browse__filter-pill {
+  padding: 7px 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--netflix-light-gray);
+  font-size: 0.82rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.browse__filter-pill:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.3);
+  color: white;
+}
+
+.browse__filter-pill--active {
+  background: var(--netflix-red);
+  border-color: var(--netflix-red);
+  color: white;
+  font-weight: 700;
+}
+
+.browse__filter-pill--active:hover {
+  background: var(--netflix-red-hover);
+  border-color: var(--netflix-red-hover);
+}
+
+.browse__content {
+  padding-top: 8px;
+  padding-bottom: 60px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .browse__header {
+    padding: 36px 4% 20px;
+  }
+
+  .browse__title {
+    font-size: 1.6rem;
+  }
+
+  .browse__filters {
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .browse__filters::-webkit-scrollbar {
+    display: none;
+  }
+}

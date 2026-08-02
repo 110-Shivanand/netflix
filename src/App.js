@@ -1,50 +1,107 @@
-import React from "react";
-import './App.scss';
-import Header from './components/Header.js';
-import HomeBanner from "./components/HomeBanner";
-import Login from "./components/Login";
-import Banner from "./components/Banner";
-import List from "./components/List";
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
+import Navbar from './components/Navbar/Navbar';
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
+import ScrollToTop from './components/ScrollToTop/ScrollToTop';
+import PageTransition from './components/PageTransition/PageTransition';
+import SkeletonRow from './components/Skeletons/SkeletonRow';
+
+// Lazy-loaded pages for code splitting
+const Home      = lazy(() => import('./pages/Home/Home'));
+const ShowDetail = lazy(() => import('./pages/ShowDetail/ShowDetail'));
+const Search    = lazy(() => import('./pages/Search/Search'));
+const MyList    = lazy(() => import('./pages/MyList/MyList'));
+const Browse    = lazy(() => import('./pages/Browse/Browse'));
+const NotFound  = lazy(() => import('./pages/NotFound/NotFound'));
+
+// Page-level loading fallback
+const PageLoader = () => (
+  <div style={{ paddingTop: '120px' }}>
+    <SkeletonRow />
+    <SkeletonRow />
+    <SkeletonRow />
+  </div>
+);
+
+// AnimatePresence needs access to location inside Router
+const AnimatedRoutes = () => {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={
+          <PageTransition>
+            <Suspense fallback={<PageLoader />}>
+              <Home />
+            </Suspense>
+          </PageTransition>
+        } />
+
+        <Route path="/show/:id" element={
+          <PageTransition>
+            <Suspense fallback={<PageLoader />}>
+              <ShowDetail />
+            </Suspense>
+          </PageTransition>
+        } />
+
+        <Route path="/search" element={
+          <PageTransition>
+            <Suspense fallback={<PageLoader />}>
+              <Search />
+            </Suspense>
+          </PageTransition>
+        } />
+
+        <Route path="/my-list" element={
+          <PageTransition>
+            <Suspense fallback={<PageLoader />}>
+              <MyList />
+            </Suspense>
+          </PageTransition>
+        } />
+
+        <Route path="/tv-shows" element={
+          <PageTransition>
+            <Suspense fallback={<PageLoader />}>
+              <Browse type="tv" />
+            </Suspense>
+          </PageTransition>
+        } />
+
+        <Route path="/movies" element={
+          <PageTransition>
+            <Suspense fallback={<PageLoader />}>
+              <Browse type="movies" />
+            </Suspense>
+          </PageTransition>
+        } />
+
+        <Route path="*" element={
+          <PageTransition>
+            <Suspense fallback={<PageLoader />}>
+              <NotFound />
+            </Suspense>
+          </PageTransition>
+        } />
+      </Routes>
+    </AnimatePresence>
+  );
+};
 
 function App() {
   return (
-    <React.Fragment>
+    <ErrorBoundary>
       <Router>
-        <Routes>
-          <Route path="/" element={
-            <React.Fragment>
-              <Header/>
-              <HomeBanner/>
-            </React.Fragment>
-          }/>
-          <Route path="/login" element={
-            <React.Fragment>
-              <Header/>
-              <Login/>
-            </React.Fragment>
-          }/>
-          <Route path="/register" element={
-            <React.Fragment>
-              <Header/>
-              <Login/>
-            </React.Fragment>
-          }/>
-          <Route path="/dashboard" element={
-            <React.Fragment>
-              <Header/>
-              <Banner/>
-              <List title="Netflix Originals" param="originals"/>
-              <List title="Trending Now" param="trending"/>
-              <List title="Now Playing" param="now_playing"/>
-              <List title="popular" param="popular"/>
-              <List title="Top Rated" param="top_rated"/>
-              <List title="Upcoming" param="upcoming"/>
-            </React.Fragment>
-          }/>
-        </Routes>
+        <ScrollToTop />
+        <Navbar />
+        <main>
+          <AnimatedRoutes />
+        </main>
       </Router>
-    </React.Fragment>
+    </ErrorBoundary>
   );
 }
 

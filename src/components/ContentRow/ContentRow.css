@@ -1,0 +1,117 @@
+.content-row {
+  padding: 0 4%;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.content-row__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--netflix-white);
+  margin-bottom: 12px;
+  padding-left: 4px;
+  letter-spacing: 0.01em;
+  transition: color var(--transition-fast);
+  cursor: default;
+}
+
+.content-row__title:hover {
+  color: var(--netflix-light-gray);
+}
+
+.content-row__container {
+  position: relative;
+}
+
+/* Track */
+.content-row__track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-behavior: smooth;
+  padding: 20px 4px 24px; /* extra padding for hover cards */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.content-row__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Arrows */
+.content-row__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 48px;
+  height: 100%;
+  max-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 20, 20, 0.7);
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background var(--transition-fast), opacity var(--transition-fast);
+  backdrop-filter: blur(2px);
+}
+
+.content-row__arrow--left {
+  left: -4px;
+}
+
+.content-row__arrow--right {
+  right: -4px;
+}
+
+.content-row__arrow:hover {
+  background: rgba(20, 20, 20, 0.95);
+}
+
+/* Fade edges for visual polish */
+.content-row__container::before,
+.content-row__container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.content-row__container::before {
+  left: 0;
+  background: linear-gradient(to right, var(--netflix-dark), transparent);
+}
+
+.content-row__container::after {
+  right: 0;
+  background: linear-gradient(to left, var(--netflix-dark), transparent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content-row {
+    padding: 0 3%;
+    margin-bottom: 28px;
+  }
+
+  .content-row__title {
+    font-size: 1rem;
+  }
+
+  .content-row__arrow {
+    display: none;
+  }
+
+  .content-row__container::before,
+  .content-row__container::after {
+    display: none;
+  }
+}

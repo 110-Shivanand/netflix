@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:wght@300;400&display=swap');
+
+/* ── Sticky header ── */
+.topNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+}
+
+/* Add this class via JS on scroll to solidify the bar */
+.topNav.scrolled {
+  background: #141414;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* ── Navbar layout ── */
+.navbar {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 48px !important;
+}
+
+/* ── Logo ── */
+.nav__logo {
+  height: 32px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(229, 9, 20, 0.4));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.nav__logo:hover {
+  filter: drop-shadow(0 0 16px rgba(229, 9, 20, 0.75));
+  transform: scale(1.05);
+}
+
+/* ── Right side controls ── */
+.navbar form.d-flex {
+  display: flex !important;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ── Language select ── */
+.navbar select {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  color: rgba(255, 245, 220, 0.82);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  padding: 8px 28px 8px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s ease, background 0.2s ease;
+
+  /* Custom chevron arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(255,255,255,0.5)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.navbar select:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar select option {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+/* ── Sign In button ── */
+.navbar .btn-danger {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  padding: 9px 24px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e50914, #b00610);
+  color: #fff;
+  box-shadow: 0 3px 14px rgba(229, 9, 20, 0.45),
+              inset 0 1px 0 rgba(255, 100, 100, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.navbar .btn-danger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  transition: background 0.2s;
+}
+
+.navbar .btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 24px rgba(229, 9, 20, 0.65),
+              inset 0 1px 0 rgba(255, 100, 100, 0.25);
+}
+
+.navbar .btn-danger:hover::after {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar .btn-danger:active {
+  transform: translateY(0);
+}

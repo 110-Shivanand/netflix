@@ -1,0 +1,77 @@
+.notfound {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--netflix-dark);
+  padding: 40px 20px;
+}
+
+.notfound__content {
+  text-align: center;
+  max-width: 520px;
+}
+
+.notfound__code {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(8rem, 20vw, 14rem);
+  line-height: 1;
+  color: var(--netflix-red);
+  opacity: 0.15;
+  margin-bottom: -24px;
+  letter-spacing: 0.05em;
+}
+
+.notfound__title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 900;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.notfound__desc {
+  font-size: 1rem;
+  color: var(--netflix-gray);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.notfound__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.notfound__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.notfound__btn--home {
+  background: var(--netflix-red);
+  color: white;
+}
+
+.notfound__btn--home:hover {
+  background: var(--netflix-red-hover);
+}
+
+.notfound__btn--search {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.notfound__btn--search:hover {
+  background: rgba(255,255,255,0.17);
+}

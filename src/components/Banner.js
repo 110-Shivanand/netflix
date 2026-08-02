@@ -1,21 +1,24 @@
+import "./Banner.css";
+
 const Banner = () => {
-  return(
+  return (
     <div className="banner">
-      <div className="banner__contents">
-        <h1 className="banner__title">Ginny &amp; Georgia</h1>
-        <div className="banner__buttons">
-          <button className="banner__button">Play</button>
-          <button className="banner__button">My List</button>
+      <div className="banner-content">
+        <h1 className="banner-title">Bahubali</h1>
+
+        <div className="banner-buttons">
+          <button className="banner-button">Play</button>
+          <button className="banner-button">My List</button>
         </div>
-        <h1 className="banner__description">
-          Angsty and awkward fifteen year old Ginny Miller often feels more
-          mature than her thirty year old mother, the irresistible and dynamic
-          Georgia Miller...
-        </h1>
+
+        <p className="banner-description">
+          Baahubali is an epic Indian historical fantasy film that follows the journey of Shivudu, a young man who discovers his royal heritage and learns that he is the son of the legendary warrior Amarendra Baahubali. As he uncovers the secrets of the kingdom of Mahishmati, he faces powerful enemies and fights to reclaim his rightful legacy.....
+        </p>
       </div>
-      <div className="banner--fadeBottom"></div>
+
+      <div className="banner-fade-bottom"></div>
     </div>
-  )
-}
+  );
+};
 
 export default Banner;

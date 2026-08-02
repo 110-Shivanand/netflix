@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap');
+
+/* ── Section ── */
+.list {
+  padding: 32px 0 16px 48px;
+  overflow: hidden;
+}
+
+.list__title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: rgba(255, 245, 220, 0.88);
+  margin-bottom: 18px;
+  padding-left: 2px;
+  position: relative;
+  display: inline-block;
+}
+
+/* Animated underline on title */
+.list__title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 32px;
+  height: 2px;
+  background: #e50914;
+  border-radius: 2px;
+}
+
+/* ── Scrollable row ── */
+.list__track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 12px 48px 24px 2px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.list__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Card ── */
+.list__card {
+  position: relative;
+  flex: 0 0 155px;
+  height: 232px;
+  border-radius: 5px;
+  overflow: visible;
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+              z-index 0s 0.35s;
+  background: #1c1c1c;
+}
+
+.list__card:hover {
+  transform: scale(1.18) translateY(-8px);
+  z-index: 20;
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+              z-index 0s 0s;
+}
+
+/* Push neighbours slightly on hover for breathing room */
+.list__card:hover + .list__card {
+  transform: translateX(10px);
+}
+
+/* ── Poster ── */
+.list__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+  transition: filter 0.35s ease, border-radius 0.35s ease;
+}
+
+.list__card:hover .list__poster {
+  filter: brightness(0.28);
+  border-radius: 5px 5px 0 0;
+}
+
+/* ── Rank badge ── */
+.list__rank {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #fff;
+  background: rgba(229, 9, 20, 0.85);
+  padding: 2px 7px;
+  border-radius: 3px;
+  z-index: 5;
+  backdrop-filter: blur(4px);
+  transition: opacity 0.2s;
+}
+
+.list__card:hover .list__rank {
+  opacity: 0;
+}
+
+/* ── Hover overlay ── */
+.list__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  border-radius: 5px;
+}
+
+.list__card:hover .list__overlay {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Overlay top row (rating + year) ── */
+.list__overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.list__badge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: #ffd700;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 3px 8px;
+  border-radius: 3px;
+  backdrop-filter: blur(4px);
+}
+
+.list__year {
+  font-family: 'Crimson Pro', serif;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+}
+
+/* ── Overlay bottom (title + description + buttons) ── */
+.list__overlay-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.list__movie-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  color: #fff;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.list__description {
+  font-family: 'Crimson Pro', serif;
+  font-size: 11px;
+  font-style: italic;
+  color: rgba(255, 240, 210, 0.72);
+  line-height: 1.45;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Action buttons ── */
+.list__actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.list__btn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  flex: 1;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.list__btn:hover {
+  transform: scale(1.04);
+}
+
+.list__btn--play {
+  background: #e50914;
+  color: #fff;
+}
+
+.list__btn--list {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 245, 220, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(4px);
+}
+
+.list__btn--list:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
